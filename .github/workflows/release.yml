@@ -1,0 +1,52 @@
+name: Release
+
+# End-to-end test of argon-chat/sign-action: builds a tiny Windows program and has it signed.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - run: GOOS=windows GOARCH=amd64 go build -trimpath -o dist/hello.exe .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: dist/
+          if-no-files-found: error
+
+  sign:
+    needs: build
+    permissions:
+      id-token: write
+      contents: read
+      attestations: write
+    uses: argon-chat/sign-action/.github/workflows/sign.yml@v1
+    with:
+      artifact: windows
+
+  verify:
+    needs: sign
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.sign.outputs.artifact }}
+      - name: Check the Authenticode signature
+        shell: pwsh
+        run: |
+          $signature = Get-AuthenticodeSignature hello.exe
+          $signature | Format-List Status, StatusMessage, SignatureType
+          $signature.SignerCertificate | Format-List Subject, Issuer, NotAfter
+          "Timestamp: $($signature.TimeStamperCertificate.Subject)"
+          if ($signature.Status -ne 'Valid') { throw "The signature is $($signature.Status)." }
+          if (-not $signature.TimeStamperCertificate) { throw 'The signature has no timestamp.' }
