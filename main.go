@@ -8,7 +8,7 @@ import (
 )
 
 // version is the release this binary was built for.
-const version = "0.0.8"
+const version = "0.1.0"
 
 func main() {
 	if len(os.Args) > 1 && os.Args[1] == "--version" {
@@ -20,5 +20,5 @@ func main() {
 		name = os.Args[1]
 	}
 	color.New(color.FgGreen, color.Bold).Printf("Hello, %s!", name)
-	fmt.Println(" This is the sign-action end-to-end test (auto review).")
+	fmt.Println(" This is the sign-action end-to-end test (Sonnet review).")
 }
