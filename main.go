@@ -6,7 +6,7 @@ import (
 )
 
 // version is the release this binary was built for.
-const version = "0.0.3"
+const version = "0.0.4"
 
 func main() {
 	if len(os.Args) > 1 && os.Args[1] == "--version" {
