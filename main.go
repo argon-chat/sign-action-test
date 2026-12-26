@@ -3,10 +3,12 @@ package main
 import (
 	"fmt"
 	"os"
+
+	"github.com/fatih/color"
 )
 
 // version is the release this binary was built for.
-const version = "0.0.3"
+const version = "0.0.5"
 
 func main() {
 	if len(os.Args) > 1 && os.Args[1] == "--version" {
@@ -17,5 +19,6 @@ func main() {
 	if len(os.Args) > 1 {
 		name = os.Args[1]
 	}
-	fmt.Printf("Hello, %s! This is the sign-action end-to-end test.\n", name)
+	color.New(color.FgGreen, color.Bold).Printf("Hello, %s!", name)
+	fmt.Println(" This is the sign-action end-to-end test.")
 }
